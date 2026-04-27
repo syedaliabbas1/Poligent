@@ -1,0 +1,129 @@
+@import "@fontsource-variable/geist";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Tremor animation keyframes (Tailwind v3) ─────────── */
+@keyframes slideDownAndFade {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideLeftAndFade {
+  from { opacity: 0; transform: translateX(6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideUpAndFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideRightAndFade {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes hide {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+@keyframes accordionOpen {
+  from { height: 0px; }
+  to   { height: var(--radix-accordion-content-height); }
+}
+@keyframes accordionClose {
+  from { height: var(--radix-accordion-content-height); }
+  to   { height: 0px; }
+}
+@keyframes dialogOverlayShow {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes dialogContentShow {
+  from { opacity: 0; transform: translate(-50%, -45%) scale(0.95); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* ── Typography baseline ─────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Enable kerning and OpenType features */
+  body, p, h1, h2, h3, h4, h5, h6, span, div {
+    font-feature-settings: "kern" 1, "liga" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-kerning: normal;
+    font-kerning: normal;
+  }
+
+  /* Default line length: 45–90 chars */
+  p, li, blockquote {
+    max-width: 68ch;
+  }
+
+  /* Body line spacing: 120–145% of font size */
+  p, li {
+    line-height: 1.45;
+  }
+
+  /* Oldstyle figures in body text, tabular in UI */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Small caps for labels with uppercase tracking (requires font with real smcp) */
+  .small-caps,
+  [class*="uppercase"]:not(a) {
+    font-variant-caps: small-caps;
+    letter-spacing: 0.07em;
+  }
+
+  /* Never underline — use bold instead (exception: links get subtle underline) */
+  a:not([class*="no-underline"]) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+  u { text-decoration: none; }
+
+  /* Mark / paragraph marks always followed by non-breaking space */
+  sup, mark { white-space: nowrap; }
+
+  #root {
+    min-height: 100svh;
+  }
+}
+
+/* ── Utility classes ─────────────────────────────────── */
+@layer utilities {
+  .cursor-blink::after {
+    content: '▋';
+    display: inline-block;
+    animation: blink 1s step-end infinite;
+    margin-left: 1px;
+    opacity: 0.7;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 0.7; }
+    50%       { opacity: 0; }
+  }
+
+  .thinking-stream {
+    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    font-size: 0.67rem;
+    line-height: 1.6;
+    color: #94a3b8;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}

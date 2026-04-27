@@ -1,0 +1,6 @@
+.playwright-mcp/
+
+# Tremor reference libraries (copy-paste source, not our code)
+tremorsdk/
+template-dashboard-oss/
+template-insights/
